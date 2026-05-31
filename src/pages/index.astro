@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { navItems, posts, site } from '../content/site.mjs';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={`${site.brand} - ${site.tagline}`} />
+    <title>{site.brand} | {site.subtitle}</title>
+  </head>
+  <body>
+    <main>
+      <section class="hero-shell" aria-label="首屏视觉">
+        <img class="hero-bg" src="/images/huahai-reference.png" alt="花海.tom 风格参考首屏" />
+      </section>
+
+      <section class="intro-band" id="top">
+        <div class="intro-copy">
+          <p>花海.tom</p>
+          <h1>{site.tagline}</h1>
+        </div>
+        <div class="intro-links" aria-label="主导航">
+          {
+            navItems.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="content-band" id="notes" aria-labelledby="notes-title">
+        <div class="section-heading">
+          <p>Obsidian Public Notes</p>
+          <h2 id="notes-title">随笔</h2>
+        </div>
+        <div class="post-list">
+          {
+            posts.map((post) => (
+              <article class="post-card">
+                <span>{post.tag} · {post.date}</span>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="content-band two-column" id="about">
+        <div class="section-heading">
+          <p>About</p>
+          <h2>关于我</h2>
+        </div>
+        <p>
+          这里预留你的个人背景、校园经历、项目方向和长期兴趣。第一版重点复刻视觉氛围，
+          后续可以把 Obsidian 专门发布夹里的 Markdown 自动转为博客文章。
+        </p>
+      </section>
+
+      <section class="content-band two-column" id="works">
+        <div class="section-heading">
+          <p>Works</p>
+          <h2>作品</h2>
+        </div>
+        <p>展示项目、竞赛、开发作品与视觉实验。每个作品可扩展为独立详情页。</p>
+      </section>
+
+      <section class="content-band two-column" id="contact">
+        <div class="section-heading">
+          <p>Contact</p>
+          <h2>联系</h2>
+        </div>
+        <p>放置邮箱、GitHub、社交主页或合作说明。</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3eadc;
+  --muted: rgba(220, 229, 245, 0.72);
+  --dim: rgba(175, 194, 221, 0.48);
+  --line: rgba(153, 207, 255, 0.24);
+  --glass: rgba(8, 18, 37, 0.46);
+  --glow: #58c7ff;
+  --ember: #ff8054;
+  font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #020813;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 78% 28%, rgba(45, 140, 255, 0.2), transparent 30rem),
+    radial-gradient(circle at 86% 66%, rgba(255, 89, 54, 0.18), transparent 24rem),
+    #020813;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-shell {
+  position: relative;
+  aspect-ratio: 1440 / 1024;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(1.05) contrast(1.04);
+}
+
+.intro-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
+  padding: 1.3rem 3.2rem 0.8rem;
+  margin-top: -0.1rem;
+  border-top: 1px solid rgba(150, 205, 255, 0.12);
+  border-bottom: 1px solid rgba(150, 205, 255, 0.12);
+  background: rgba(2, 8, 19, 0.94);
+}
+
+.intro-copy p {
+  margin: 0 0 0.5rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.intro-copy h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(225, 238, 255, 0.26);
+}
+
+.intro-links {
+  display: flex;
+  gap: 1.5rem;
+  color: rgba(230, 236, 246, 0.88);
+  font-size: 1rem;
+}
+
+.content-band {
+  padding: clamp(4rem, 7vw, 7rem) clamp(1.4rem, 6vw, 6rem);
+  border-bottom: 1px solid rgba(150, 205, 255, 0.12);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(25, 132, 211, 0.16), transparent 28rem),
+    rgba(2, 8, 19, 0.96);
+}
+
+.section-heading p {
+  margin: 0 0 0.6rem;
+  color: var(--glow);
+  font: 0.8rem Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  font-weight: 500;
+}
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.post-card {
+  min-height: 12rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(150, 205, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(7, 20, 40, 0.58);
+}
+
+.post-card span,
+.post-card p,
+.two-column p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.post-card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.4fr) minmax(0, 0.6fr);
+  gap: 2rem;
+}
+
+.two-column p {
+  max-width: 48rem;
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+@media (max-width: 980px) {
+  .hero-shell {
+    aspect-ratio: auto;
+    min-height: 72svh;
+  }
+
+  .hero-bg {
+    height: 100%;
+    object-position: 62% top;
+  }
+
+  .intro-band {
+    grid-template-columns: 1fr;
+    padding: 1.1rem 1.2rem 0.9rem;
+  }
+
+  .intro-links {
+    flex-wrap: wrap;
+    gap: 0.9rem 1.2rem;
+  }
+
+  .post-list,
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+}
